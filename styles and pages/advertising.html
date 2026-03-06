@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Advertising for a Brand</title>
+
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: "Imprima";
+        background-color: #2b1500;
+        color: #2b1a08;
+        display: flex;
+        justify-content: center;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .page-wrapper {
+        width: 100%;
+        max-width: 1100px;
+        padding: 28px 32px 40px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .header-bar {
+        width: 100%;
+        height: 70px;
+        border-radius: 18px;
+        background-color: #f4dfc6;
+        border: 4px solid #2b1a08;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        position: relative;
+      }
+
+      .header-bar h1 {
+        font-size: 26px;
+        color: #4b1818;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        text-align: center;
+        pointer-events: none;
+      }
+
+      .home-btn,
+      .work-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-48%);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: #f9e4c8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+      .work-btn {
+        left: 16px;
+      }
+      .home-btn {
+        right: 16px;
+      }
+
+      .home-btn img,
+      .work-btn img {
+        width: 22px;
+        height: 22px;
+        display: block;
+      }
+
+      .home-btn:hover,
+      .work-btn:hover {
+        transform: translateY(-20px);
+        box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55);
+      }
+
+      .card {
+        background-color: #f4dfc6;
+        border-radius: 14px;
+        padding: 22px 28px;
+        border: 4px solid #2b1a08;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+        margin-bottom: 26px;
+      }
+
+      .section-inner {
+        display: flex;
+        gap: 28px;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .pill-title {
+        display: inline-block;
+        padding: 6px 22px;
+        border-radius: 40px;
+        background-color: #3a1708;
+        color: #f4dfc6;
+        font-weight: 700;
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+
+      .goal-text-box {
+        background-color: #3a1708;
+        color: #f4dfc6;
+        border-radius: 12px;
+        padding: 16px 18px;
+        width: 290px;
+        font-size: 16px;
+        line-height: 1.5;
+        box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.03);
+      }
+
+      .goal-block {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .airpods-final {
+        width: 280px;
+        height: 380px;
+        border-radius: 8px;
+        overflow: hidden;
+        display: block;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+        transition: transform 220ms ease, box-shadow 220ms ease;
+      }
+      .airpods-final img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .airpods-final:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+      }
+
+      .process-title-wrap {
+        text-align: center;
+        margin-bottom: 10px;
+      }
+      .process-title-wrap .pill-title {
+        font-size: 18px;
+        padding: 6px 18px;
+      }
+
+      .process-scroll-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 10px;
+        scrollbar-width: none;
+      }
+
+      .process-scroll {
+        display: flex;
+        gap: 20px;
+        padding: 10px 4px;
+        align-items: center;
+      }
+
+      .process-image {
+        width: 220px;
+        height: 300px;
+        border-radius: 14px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: #ddd;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+        transition: transform 220ms ease, box-shadow 220ms ease;
+      }
+      .process-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .process-image:hover {
+        transform: translateY(-6px) scale(1.03);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+      }
+
+      .contact-footer {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 14px;
+        color: #f4dfc6;
+      }
+      .contact-footer a {
+        color: #f4dfc6;
+        text-decoration: none;
+        letter-spacing: 1px;
+        border-bottom: 1px dashed rgba(244, 223, 198, 0.2);
+        padding-bottom: 40px;
+      }
+
+      @media (max-width: 920px) {
+        .page-wrapper {
+          padding: 22px;
+        }
+        .airpods-final {
+          width: 240px;
+          height: 340px;
+        }
+        .process-image {
+          width: 200px;
+          height: 280px;
+        }
+        .goal-text-box {
+          width: 230px;
+          font-size: 15px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .header-bar h1 {
+          font-size: 18px;
+        }
+        .section-inner {
+          gap: 16px;
+          align-items: stretch;
+        }
+        .airpods-final {
+          width: 100%;
+          height: auto;
+          aspect-ratio: 4/5;
+        }
+        .process-image {
+          width: 160px;
+          height: 220px;
+        }
+        .goal-text-box {
+          width: 100%;
+        }
+        .card {
+          padding: 18px;
+        }
+      }
+
+      a:focus,
+      .home-btn:focus,
+      .work-btn:focus {
+        outline: 3px solid rgba(249, 228, 200, 0.6);
+        outline-offset: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <div class="header-bar" role="banner">
+        <a class="work-btn" href="work.html" title="Back to work page">
+          <img src="work.png" alt="Work" />
+        </a>
+
+        <h1>ADVERTISING FOR A BRAND</h1>
+
+        <a class="home-btn" href="../index.html" title="Home">
+          <img src="home.png" alt="Home" />
+        </a>
+      </div>
+
+      <section class="card" aria-labelledby="goal-heading">
+        <div class="section-inner">
+          <div class="goal-block">
+            <span id="goal-heading" class="pill-title">GOAL</span>
+            <div class="goal-text-box">
+              The goal of this project was to create an advertisement on any
+              product of my choice, hence I chose to photograph my AirPods and
+              edit it to make it look like an advertisement inspired by Apple’s
+              style.
+            </div>
+          </div>
+
+          <a
+            href="Apple Ad.png"
+            class="airpods-final"
+            aria-label="View final AirPods advertisement"
+          >
+            <img src="Apple Ad.png" alt="AirPods Pro Advertisement" />
+          </a>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="process-heading">
+        <div class="process-title-wrap">
+          <span id="process-heading" class="pill-title"
+            >Process of editing through Adobe Illustrator</span
+          >
+        </div>
+
+        <div class="process-scroll-wrapper" aria-hidden="false">
+          <div class="process-scroll" role="list">
+            <!-- IMAGE 1 -->
+            <a href="1.jpg" class="process-image" role="listitem">
+              <img src="1.jpg" alt="Process 1" />
+            </a>
+
+            <!-- IMAGE 2 -->
+            <a href="a2.JPG" class="process-image" role="listitem">
+              <img src="a2.JPG" alt="Process 2" />
+            </a>
+
+            <!-- IMAGE 3 -->
+            <a href="a3.jpg" class="process-image" role="listitem">
+              <img src="a3.jpg" alt="Process 3" />
+            </a>
+
+            <!-- IMAGE 4 -->
+            <a href="4.jpg" class="process-image" role="listitem">
+              <img src="4.jpg" alt="Process 4" />
+            </a>
+
+            <!-- IMAGE 5 -->
+            <a href="5.JPG" class="process-image" role="listitem">
+              <img src="5.JPG" alt="Process 5" />
+            </a>
+
+            <!-- IMAGE 6 -->
+            <a href="6.JPG" class="process-image" role="listitem">
+              <img src="6.JPG" alt="Process 6" />
+            </a>
+
+            <!-- IMAGE 7 (final) -->
+            <a href="Apple Ad.png" class="process-image" role="listitem">
+              <img src="Apple Ad.png" alt="Process 7 final composition" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="contact-footer">
+        <a href="about_me.html"> CONTACT ME </a>
+      </div>
+    </div>
+  </body>
+</html>
