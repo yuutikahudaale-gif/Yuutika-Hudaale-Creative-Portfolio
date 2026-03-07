@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -25,7 +25,7 @@
 
       .top-bar {
         background: transparent;
-        height: 72px;
+        min-height: 72px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -44,10 +44,14 @@
         gap: 8px;
         align-items: center;
         width: auto;
-        margin-left: 20px;
+
+        margin: 0;
+
         font-size: 16px;
         box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36);
-        transition: transform 160ms ease, box-shadow 160ms ease;
+        transition:
+          transform 160ms ease,
+          box-shadow 160ms ease;
       }
       .pill-left:hover {
         transform: translateY(-3px);
@@ -66,7 +70,9 @@
         color: #2b1808;
         margin-right: 20px;
         box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36);
-        transition: transform 160ms ease, box-shadow 160ms ease;
+        transition:
+          transform 160ms ease,
+          box-shadow 160ms ease;
       }
       .home-icon:hover {
         transform: translateY(-3px);
@@ -128,7 +134,8 @@
         overflow: hidden;
         position: relative;
         transform-origin: center;
-        transition: transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1),
+        transition:
+          transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1),
           box-shadow 220ms ease;
         box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       }
@@ -247,24 +254,50 @@
   </head>
 
   <body>
-    <div class="top-bar">
-      <div class="pill-left" aria-hidden="false">PROJECTS</div>
-
-      <div class="home-icon" aria-hidden="false">
-        <a href="../index.html" title="Home">
-          <img src="home.png" alt="Home" />
-        </a>
-      </div>
-    </div>
-
     <div class="projects-page">
-      <div class="projects-box" role="region" aria-label="Projects">
+      <!-- HEADER -->
+      <div class="top-bar">
+        <div class="pill-left">COMPLETED PROJECTS</div>
+
+        <div class="home-icon">
+          <a href="../index.html" title="Home">
+            <img src="home.png" alt="Home" />
+          </a>
+        </div>
+      </div>
+
+      <!-- COMPLETED PROJECTS -->
+      <div class="projects-box" role="region" aria-label="Completed Projects">
         <div class="projects-scroll">
-          <!-- ADVERTISING -->
-          <a class="project-link" href="advertising.html" title="Advertising">
+          <!-- MARKETING -->
+          <a class="project-link" href="marketing.html">
             <div
               class="project-card"
-              style="background-image: url('Apple Ad.png')"
+              style="background-image: url(&quot;wood.jpg&quot;)"
+              role="img"
+              aria-label="Marketing project"
+            >
+              <div class="caption">MARKETING</div>
+            </div>
+          </a>
+
+          <!-- ABSTRACT THINKING -->
+          <a class="project-link" href="zine.html">
+            <div
+              class="project-card"
+              style="background-image: url(&quot;zine backpage.jpg&quot;)"
+              role="img"
+              aria-label="Abstract thinking project"
+            >
+              <div class="caption">ABSTRACT THINKING</div>
+            </div>
+          </a>
+
+          <!-- ADVERTISING -->
+          <a class="project-link" href="advertising.html">
+            <div
+              class="project-card"
+              style="background-image: url(&quot;Apple Ad.png&quot;)"
               role="img"
               aria-label="Advertising project"
             >
@@ -272,23 +305,11 @@
             </div>
           </a>
 
-          <!-- POSTERS FOR A MOVIE -->
-          <a class="project-link" href="posters.html" title="Posters">
-            <div
-              class="project-card"
-              style="background-image: url('poster 1.png')"
-              role="img"
-              aria-label="Poster-making project"
-            >
-              <div class="caption">POSTER-MAKING</div>
-            </div>
-          </a>
-
           <!-- PHOTOGRAPHY -->
-          <a class="project-link" href="photography.html" title="Photography">
+          <a class="project-link" href="photography.html">
             <div
               class="project-card"
-              style="background-image: url('photography.jpg')"
+              style="background-image: url(&quot;photography.jpg&quot;)"
               role="img"
               aria-label="Photography project"
             >
@@ -296,11 +317,36 @@
             </div>
           </a>
 
-          <!-- FASHION STYLING -->
-          <a class="project-link" href="fashion.html" title="Fashion Styling">
+          <!-- POSTERS -->
+          <a class="project-link" href="posters.html">
             <div
               class="project-card"
-              style="background-image: url('gold.png')"
+              style="background-image: url(&quot;poster 1.png&quot;)"
+              role="img"
+              aria-label="Poster making project"
+            >
+              <div class="caption">POSTER-MAKING</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <br />
+      <br />
+      <br />
+
+      <!-- PROJECTS IN PROGRESS -->
+      <div class="top-bar">
+        <div class="pill-left">PROJECTS IN PROGRESS</div>
+      </div>
+
+      <div class="projects-box" role="region" aria-label="Projects in Progress">
+        <div class="projects-scroll">
+          <!-- FASHION STYLING -->
+          <a class="project-link" href="fashion.html">
+            <div
+              class="project-card"
+              style="background-image: url(&quot;gold.png&quot;)"
               role="img"
               aria-label="Fashion styling project"
             >
@@ -308,15 +354,15 @@
             </div>
           </a>
 
-          <!-- MARKETING -->
-          <a class="project-link" href="marketing.html" title="Marketing">
+          <!-- 3D MODELLING -->
+          <a class="project-link" href="maya.html">
             <div
               class="project-card"
-              style="background-image: url('wood.jpg')"
+              style="background-image: url(&quot;bishop.png&quot;)"
               role="img"
-              aria-label="Marketing project"
+              aria-label="3D modelling project"
             >
-              <div class="caption">MARKETING</div>
+              <div class="caption">3D MODELLING</div>
             </div>
           </a>
         </div>

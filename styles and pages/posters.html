@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -68,7 +68,9 @@
         overflow: hidden;
         background: #f9e8d0;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
-        transition: transform 160ms ease, box-shadow 160ms ease;
+        transition:
+          transform 160ms ease,
+          box-shadow 160ms ease;
       }
       .work-btn {
         left: 18px;
@@ -202,7 +204,9 @@
         justify-content: space-between;
         gap: 10px;
         box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
-        transition: transform 220ms ease, box-shadow 220ms ease;
+        transition:
+          transform 220ms ease,
+          box-shadow 220ms ease;
       }
 
       .poster-frame:hover {
@@ -219,7 +223,9 @@
         object-fit: cover;
         background: transparent;
         box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
-        transition: transform 220ms ease, box-shadow 220ms ease;
+        transition:
+          transform 220ms ease,
+          box-shadow 220ms ease;
       }
 
       .poster-image:hover {
@@ -319,6 +325,52 @@
         </a>
       </header>
 
+      <section class="panel" aria-labelledby="posters-heading">
+        <div class="posters-grid">
+          <!-- POSTER 1 -->
+          <article class="poster-card">
+            <div class="poster-label">Poster 1</div>
+            <div class="poster-frame" tabindex="0">
+              <a href="poster 1.png">
+                <img class="poster-image" src="poster 1.png" alt="Poster 1" />
+              </a>
+              <p class="poster-caption">
+                A symbolic visual of time suspended in human hands, reflecting
+                the tension between destiny and choice.
+              </p>
+            </div>
+          </article>
+
+          <!-- POSTER 2 -->
+          <article class="poster-card">
+            <div class="poster-label">Poster 2</div>
+            <div class="poster-frame" tabindex="0">
+              <a href="poster 2.png">
+                <img class="poster-image" src="poster 2.png" alt="Poster 2" />
+              </a>
+              <p class="poster-caption">
+                A mysterious, looming world where time governs fate and every
+                second brings you closer to the unknown.
+              </p>
+            </div>
+          </article>
+
+          <!-- POSTER 3 -->
+          <article class="poster-card">
+            <div class="poster-label">Poster 3</div>
+            <div class="poster-frame" tabindex="0">
+              <a href="poster 3.png">
+                <img class="poster-image" src="poster 3.png" alt="Poster 3" />
+              </a>
+              <p class="poster-caption">
+                A character-driven portrayal of the clockmaker, surrounded by
+                machinery of time and consequence.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="panel" aria-labelledby="about-heading">
         <h2 id="about-heading" class="panel-heading">
           WHAT IS THIS PROJECT ABOUT?
@@ -368,52 +420,6 @@
               essence of a theatrical production.
             </div>
           </div>
-        </div>
-      </section>
-
-      <section class="panel" aria-labelledby="posters-heading">
-        <div class="posters-grid">
-          <!-- POSTER 1 -->
-          <article class="poster-card">
-            <div class="poster-label">Poster 1</div>
-            <div class="poster-frame" tabindex="0">
-              <a href="poster 1.png">
-                <img class="poster-image" src="poster 1.png" alt="Poster 1" />
-              </a>
-              <p class="poster-caption">
-                A symbolic visual of time suspended in human hands, reflecting
-                the tension between destiny and choice.
-              </p>
-            </div>
-          </article>
-
-          <!-- POSTER 2 -->
-          <article class="poster-card">
-            <div class="poster-label">Poster 2</div>
-            <div class="poster-frame" tabindex="0">
-              <a href="poster 2.png">
-                <img class="poster-image" src="poster 2.png" alt="Poster 2" />
-              </a>
-              <p class="poster-caption">
-                A mysterious, looming world where time governs fate and every
-                second brings you closer to the unknown.
-              </p>
-            </div>
-          </article>
-
-          <!-- POSTER 3 -->
-          <article class="poster-card">
-            <div class="poster-label">Poster 3</div>
-            <div class="poster-frame" tabindex="0">
-              <a href="poster 3.png">
-                <img class="poster-image" src="poster 3.png" alt="Poster 3" />
-              </a>
-              <p class="poster-caption">
-                A character-driven portrayal of the clockmaker, surrounded by
-                machinery of time and consequence.
-              </p>
-            </div>
-          </article>
         </div>
       </section>
 

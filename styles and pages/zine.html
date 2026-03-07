@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Zine</title>
+
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Imprima&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Imprima";
+        background: #2a1308;
+        display: flex;
+        justify-content: center;
+        padding: 20px 10px;
+      }
+
+      .page {
+        width: 100%;
+        max-width: 1200px;
+      }
+
+      /* ---------- TITLE BAR ---------- */
+
+      .title-bar {
+        position: relative;
+        background: #f0d5b3;
+        border-radius: 14px;
+        border: 4px solid #2a1308;
+        padding: 16px 20px;
+        text-align: center;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      }
+
+      .title-bar h1 {
+        font-size: 26px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #2a1308;
+      }
+
+      .home-btn,
+      .work-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 3px solid #2a1308;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #f9e8d0;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .work-btn {
+        left: 18px;
+      }
+      .home-btn {
+        right: 18px;
+      }
+
+      .home-btn img,
+      .work-btn img {
+        width: 70%;
+        height: 70%;
+        object-fit: contain;
+      }
+
+      .home-btn:hover,
+      .work-btn:hover {
+        transform: translateY(-50%) scale(1.05);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      }
+
+      /* ---------- HERO PROJECT ---------- */
+
+      .hero-project {
+        background: #f0d5b3;
+        border-radius: 16px;
+        border: 4px solid #2a1308;
+        padding: 50px 30px;
+        text-align: center;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      }
+
+      /* project title */
+
+      .project-title {
+        display: inline-block;
+        background: #3a1708;
+        color: #e0b16c;
+        padding: 8px 26px;
+        border-radius: 999px;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 35px;
+        letter-spacing: 1px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+      }
+
+      /* video container */
+
+      .hero-video {
+        width: 100%;
+        max-width: 1000px;
+        margin: auto;
+        background: #3a1708;
+        padding: 20px;
+        border-radius: 28px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .hero-video:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 26px 48px rgba(0, 0, 0, 0.35);
+      }
+
+      .hero-video video {
+        width: 100%;
+        height: auto;
+        border-radius: 18px;
+        display: block;
+        border: 2px solid rgba(0, 0, 0, 0.25);
+      }
+
+      /* description */
+
+      .hero-description {
+        margin-top: 22px;
+        font-size: 16px;
+        color: #3a1708;
+        max-width: 720px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+      }
+
+      /* ---------- FOOTER ---------- */
+
+      .footer {
+        text-align: center;
+        margin-top: 25px;
+        font-weight: 600;
+      }
+
+      .contact-link {
+        color: #f6e2c9;
+        text-decoration: none;
+        font-size: 14px;
+      }
+
+      .contact-link:hover {
+        text-decoration: underline;
+      }
+
+      /* ---------- RESPONSIVE ---------- */
+
+      @media (max-width: 800px) {
+        .hero-project {
+          padding: 35px 20px;
+        }
+
+        .project-title {
+          font-size: 18px;
+        }
+
+        .hero-video {
+          padding: 14px;
+          border-radius: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <header class="title-bar">
+        <a href="work.html" class="work-btn">
+          <img src="work.png" alt="work" />
+        </a>
+
+        <h1>Abstract Zine</h1>
+
+        <a href="../index.html" class="home-btn">
+          <img src="home.png" alt="home" />
+        </a>
+      </header>
+
+      <section class="hero-project">
+        <div class="hero-video">
+          <video autoplay muted loop playsinline>
+            <source src="zine.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <p class="hero-description">
+          This zine is my interpretation of what Indian sweets would look like
+          if they were seen as basic shapes and forms.
+        </p>
+      </section>
+
+      <footer class="footer">
+        <a href="about_me.html" class="contact-link">CONTACT ME</a>
+      </footer>
+    </div>
+  </body>
+</html>

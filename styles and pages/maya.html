@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MAYA</title>
+
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        min-height: 100vh;
+        font-family: "Imprima";
+        background-color: #2a1308;
+        color: #1b0a04;
+        display: flex;
+        justify-content: center;
+        padding: 20px 6px;
+      }
+
+      .page {
+        width: 100%;
+        max-width: 1180px;
+      }
+
+      .title-bar {
+        position: relative;
+        background: #f0d5b3;
+        border-radius: 14px;
+        border: 4px solid #2a1308;
+        padding: 16px 20px;
+        text-align: center;
+        margin-bottom: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      }
+
+      .title-bar h1 {
+        font-size: 26px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #2a1308;
+        pointer-events: none;
+      }
+
+      .home-btn,
+      .work-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 3px solid #2a1308;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #f9e8d0;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+        transition:
+          transform 160ms ease,
+          box-shadow 160ms ease;
+      }
+      .work-btn {
+        left: 18px;
+      }
+      .home-btn {
+        right: 18px;
+      }
+
+      .home-btn img,
+      .work-btn img {
+        width: 78%;
+        height: 78%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .home-btn:hover,
+      .work-btn:hover {
+        transform: translateY(-52%) scale(1.03);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      }
+
+      .home-btn:focus,
+      .work-btn:focus {
+        outline: 3px solid rgba(244, 213, 179, 0.55);
+        outline-offset: 6px;
+      }
+
+      .panel {
+        background: #f0d5b3;
+        border-radius: 14px;
+        border: 4px solid #2a1308;
+        padding: 24px 26px 22px;
+        margin-bottom: 24px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      }
+
+      .panel-heading {
+        text-align: center;
+        font-weight: 700;
+        font-size: 20px;
+        margin-bottom: 18px;
+        color: #3a1708;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .info-card {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .info-pill {
+        display: inline-block;
+        background: #3a1708;
+        color: #e0b16c;
+        padding: 5px 18px;
+        border-radius: 999px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        font-size: 18px;
+        margin: 0 auto 8px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+      }
+
+      .info-body {
+        background: #3a1708;
+        color: #ffffff;
+        border-radius: 18px;
+        padding: 12px 14px;
+        font-size: 14px;
+        line-height: 1.5;
+        width: 92%;
+        text-align: left;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      }
+
+      .info-body ul {
+        list-style: disc;
+        margin-left: 16px;
+      }
+
+      .posters-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        justify-items: center;
+        align-items: start;
+      }
+
+      .poster-card {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .poster-label {
+        display: inline-block;
+        background: #3a1708;
+        color: #e0b16c;
+        padding: 4px 18px;
+        border-radius: 5px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        font-size: 18px;
+        margin: 0 auto 6px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+      }
+
+      .poster-frame {
+        background: #3a1708;
+        border-radius: 22px;
+        padding: 12px 12px 10px;
+        width: 92%;
+        max-width: 360px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+        transition:
+          transform 220ms ease,
+          box-shadow 220ms ease;
+      }
+
+      .poster-frame:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+      }
+
+      .poster-image {
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+        border: 2px solid rgba(0, 0, 0, 0.2);
+        display: block;
+        object-fit: cover;
+        background: transparent;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+        transition:
+          transform 220ms ease,
+          box-shadow 220ms ease;
+      }
+
+      .poster-image:hover {
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+      }
+
+      .poster-caption {
+        color: #ffffff;
+        font-size: 14px;
+        line-height: 1.4;
+        text-align: center;
+        width: 100%;
+        margin-top: 6px;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 10px;
+        font-weight: 600;
+      }
+
+      .contact-link {
+        color: #f6e2c9;
+        text-decoration: none;
+        font-size: 14px;
+        padding-bottom: 40px;
+      }
+      .contact-link:hover {
+        text-decoration: underline;
+      }
+
+      .poster-frame video {
+        width: 100%;
+        max-height: 260px;
+        object-fit: cover;
+        border-radius: 14px;
+        border: 2px solid rgba(0, 0, 0, 0.2);
+        display: block;
+        background: transparent;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+        transition:
+          transform 220ms ease,
+          box-shadow 220ms ease;
+      }
+
+      .poster-frame video:hover {
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+      }
+
+      @media (max-width: 980px) {
+        .info-grid,
+        .posters-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 800px) {
+        .info-grid,
+        .posters-grid {
+          grid-template-columns: 1fr;
+        }
+        .title-bar {
+          padding-right: 64px;
+        }
+        .title-bar h1 {
+          font-size: 22px;
+        }
+        .poster-label {
+          margin-left: 4%;
+        }
+        .info-body {
+          width: 100%;
+        }
+        .poster-frame {
+          max-width: 540px;
+          width: 96%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .home-btn,
+        .work-btn {
+          width: 38px;
+          height: 38px;
+        }
+        .poster-frame {
+          padding: 10px;
+          border-radius: 16px;
+        }
+        .poster-image {
+          border-radius: 10px;
+        }
+      }
+
+      a:focus,
+      .poster-frame:focus-within {
+        outline: 3px solid rgba(240, 213, 179, 0.55);
+        outline-offset: 6px;
+      }
+
+      .inspiration-bar {
+        background: #3a1708;
+        color: #e0b16c;
+        text-align: center;
+        padding: 8px;
+        border-radius: 8px;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        border: 2px solid #2a1308;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <header class="title-bar" role="banner" aria-label="Page header">
+        <a href="work.html" class="work-btn" title="Back to work page">
+          <img src="work.png" alt="work" />
+        </a>
+
+        <h1>3D Modelling</h1>
+
+        <a href="../index.html" class="home-btn" title="Home">
+          <img src="home.png" alt="home" />
+        </a>
+      </header>
+
+      <section class="panel" aria-labelledby="posters-heading">
+        <div class="inspiration-bar">Explorations</div>
+
+        <div class="posters-grid">
+          <!-- POSTER 1 -->
+          <article class="poster-card">
+            <div class="poster-label">Marble Table</div>
+            <div class="poster-frame" tabindex="0">
+              <video autoplay muted loop playsinline>
+                <source src="table.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              <p class="poster-caption">
+                A pink marble table supported by wooden legs
+              </p>
+            </div>
+          </article>
+
+          <!-- POSTER 2 -->
+          <article class="poster-card">
+            <div class="poster-label">Chess Piece</div>
+            <div class="poster-frame" tabindex="0">
+              <video autoplay muted loop playsinline>
+                <source src="chess piece.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              <p class="poster-caption">
+                The 'Bishop' chess piece in light brown wood
+              </p>
+            </div>
+          </article>
+
+          <!-- POSTER 3 -->
+          <article class="poster-card">
+            <div class="poster-label">Forest Tree</div>
+            <div class="poster-frame" tabindex="0">
+              <video autoplay muted loop playsinline>
+                <source src="tree.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              <p class="poster-caption">A tree found deep into the woods</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="posters-heading">
+        <div class="inspiration-bar">Inspired by the show "FRIENDS"</div>
+
+        <div class="posters-grid">
+          <!-- POSTER 1 -->
+          <article class="poster-card">
+            <div class="poster-label">Coffee Mug</div>
+            <div class="poster-frame" tabindex="0">
+              <video autoplay muted loop playsinline>
+                <source src="coffee mug.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              <p class="poster-caption">
+                A coffee mug seen on a shelf in the coffee shop 'Central Perk'
+              </p>
+            </div>
+          </article>
+
+          <!-- POSTER 2 -->
+          <article class="poster-card">
+            <div class="poster-label">Menu Blackboard</div>
+            <div class="poster-frame" tabindex="0">
+              <video autoplay muted loop playsinline>
+                <source src="blackboard.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              <p class="poster-caption">
+                The menu displayed behind the coffee counter in the coffee shop
+                'Central Perk'
+              </p>
+            </div>
+          </article>
+
+          <!-- POSTER 3 -->
+          <article class="poster-card">
+            <div class="poster-label">Ceiling Lamp</div>
+            <div class="poster-frame" tabindex="0">
+              <video autoplay muted loop playsinline>
+                <source src="ceiling lamp.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              <p class="poster-caption">
+                A ceiling lamp found hanging in the background in the coffee
+                shop 'Central Perk'
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <a href="about_me.html" class="contact-link">CONTACT ME</a>
+      </footer>
+    </div>
+  </body>
+</html>
