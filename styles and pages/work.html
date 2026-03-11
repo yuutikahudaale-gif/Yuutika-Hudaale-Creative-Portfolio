@@ -113,15 +113,30 @@
       .projects-scroll {
         display: flex;
         gap: 80px;
-        padding: 18px 20px;
+        padding: 18px 20px 30px 20px;
         overflow-x: auto;
         overflow-y: hidden;
         width: 100%;
         scroll-behavior: smooth;
       }
-      .projects-scroll {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
+
+      /* horizontal scrollbar for completed projects */
+      .projects-scroll::-webkit-scrollbar {
+        height: 12px;
+      }
+
+      .projects-scroll::-webkit-scrollbar-track {
+        background: #e8d9b5;
+        border-radius: 10px;
+      }
+
+      .projects-scroll::-webkit-scrollbar-thumb {
+        background: #2b1808;
+        border-radius: 10px;
+      }
+
+      .projects-scroll::-webkit-scrollbar-thumb:hover {
+        background: #4a2a12;
       }
 
       .project-link {
@@ -268,7 +283,7 @@
 
       <!-- COMPLETED PROJECTS -->
       <div class="projects-box" role="region" aria-label="Completed Projects">
-        <div class="projects-scroll">
+        <div class="projects-scroll" id="completed-scroll">
           <!-- MARKETING -->
           <a class="project-link" href="marketing.html">
             <div
@@ -353,7 +368,7 @@
       </div>
 
       <div class="projects-box" role="region" aria-label="Projects in Progress">
-        <div class="projects-scroll">
+        <div class="projects-scroll" id="completed-scroll">
           <!-- FASHION STYLING -->
           <a class="project-link" href="fashion.html">
             <div
@@ -382,5 +397,14 @@
     </div>
 
     <div class="page-gap"></div>
+
+    <script>
+      const scrollContainer = document.getElementById("completed-scroll");
+
+      scrollContainer.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        scrollContainer.scrollLeft += e.deltaY;
+      });
+    </script>
   </body>
 </html>
